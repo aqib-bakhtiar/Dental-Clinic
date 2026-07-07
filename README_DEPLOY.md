@@ -38,7 +38,7 @@ Local test (before pushing)
 ```bash
 # from repo root
 cd frontend
-VITE_API_BASE_URL=http://localhost:5000 npm run dev
+VITE_API_BASE_URL=http://localhost:5001 npm run dev
 ```
 
 - Start backend:

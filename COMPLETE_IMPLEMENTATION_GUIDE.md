@@ -58,7 +58,7 @@ A professional, full-stack Clinic Management System designed to handle:
 ### Backend
 - **Runtime:** Node.js (v18 or higher recommended)
 - **Framework:** Express.js 4.19.2
-- **Port:** 5000
+- **Port:** 5001
 - **Features:**
   - RESTful API endpoints
   - CORS enabled for cross-origin requests
@@ -141,11 +141,11 @@ LABDBMS/
         ┌────────────────┴────────────────┐
         │                                 │
         │ Local Dev (Proxy):              │ Production:
-        │ localhost:5173 → :5000          │ Vercel → Render/Railway
+        │ localhost:5173 → :5001          │ Vercel → Render/Railway
         │                                 │
         ▼                                 ▼
 ┌──────────────────────────────────────────────────┐
-│  Express.js Backend (Port 5000)                  │
+│  Express.js Backend (Port 5001)                  │
 │  ┌────────────────────────────────────────────┐ │
 │  │ API Endpoints                              │ │
 │  │ - /api/dashboard/stats                     │ │
@@ -283,11 +283,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',    // Backend proxy
+        target: 'http://localhost:5001',    // Backend proxy
         changeOrigin: true
       },
       '/uploads': {
-        target: 'http://localhost:5000',    // File uploads proxy
+        target: 'http://localhost:5001',    // File uploads proxy
         changeOrigin: true
       }
     }
@@ -297,7 +297,7 @@ export default defineConfig({
 
 **Key Settings:**
 - **port 5173:** Development server port
-- **Proxy /api:** Routes all API calls to backend on port 5000
+- **Proxy /api:** Routes all API calls to backend on port 5001
 - **Proxy /uploads:** Routes file access to backend uploads folder
 
 #### index.html
@@ -361,7 +361,7 @@ The backend is an **Express.js REST API** that:
 
 **Key Setup:**
 ```javascript
-const PORT = process.env.PORT || 5000
+const PORT = process.env.PORT || 5001
 app.use(cors())                              // Enable CORS
 app.use(express.json())                      // Parse JSON
 app.use('/uploads', express.static(...))     // Serve uploads
@@ -394,7 +394,7 @@ All endpoints return JSON with consistent format:
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| PORT | 5000 | Express server port |
+| PORT | 5001 | Express server port |
 | DATABASE_URL | undefined | PostgreSQL connection (if set, uses Postgres instead of SQLite) |
 | PGSQLMODE | undefined | PostgreSQL SSL mode |
 
@@ -740,12 +740,12 @@ npm run dev
 ```
 
 This starts both servers simultaneously:
-- **Backend API:** http://localhost:5000
+- **Backend API:** http://localhost:5001
 - **Frontend App:** http://localhost:5173
 
 **Expected Console Output:**
 ```
-[1] listening on http://localhost:5000
+[1] listening on http://localhost:5001s
 [2] VITE v5.3.1 ready in 234 ms
 [2] ➜  Local:   http://localhost:5173/
 ```
@@ -794,7 +794,7 @@ Ctrl + C
    - **Runtime:** Node
    - **Build Command:** `npm install`
    - **Start Command:** `node server.js`
-   - **Port:** 5000
+   - **Port:** 5001
    - **Branch:** main
 
 4. **Add Environment Variables (if using PostgreSQL)**
@@ -1038,7 +1038,7 @@ https://zenith-api.onrender.com/uploads/xray-*.png
 
 ### BASE URL (Development)
 ```
-http://localhost:5000/api
+http://localhost:5001/api
 ```
 
 ### BASE URL (Production)
@@ -1296,12 +1296,12 @@ Delete reminder
 
 ## TROUBLESHOOTING & SUPPORT
 
-### Issue: Port 5000 or 5173 Already in Use
+### Issue: Port 5001 or 5173 Already in Use
 
 **Solution:**
 ```bash
-# Find process using port 5000
-netstat -ano | findstr :5000
+# Find process using port 5001
+netstat -ano | findstr :5001
 
 # Kill process (Windows)
 taskkill /PID <PID> /F
@@ -1349,10 +1349,10 @@ chmod 755 server/uploads
 ### Issue: API Calls Failing (CORS Error)
 
 **Solution:**
-1. Ensure backend is running on port 5000
+1. Ensure backend is running on port 5001
 2. Check vite.config.js proxy settings
 3. Verify frontend calling correct API URL:
-   - Dev: `http://localhost:5000/api`
+   - Dev: `http://localhost:5001/api`
    - Production: Uses environment variable
 
 ### Issue: Cannot Login with Demo Credentials
@@ -1386,7 +1386,7 @@ node server/test-db.js
 | `ENOENT: no such file` | Missing directory | Create directory, e.g., `mkdir uploads` |
 | `EADDRINUSE` | Port already in use | Kill process or use different port |
 | `Cannot find module` | Missing dependency | Run `npm install` |
-| `CORS blocked` | Backend not running | Ensure backend on port 5000 |
+| `CORS blocked` | Backend not running | Ensure backend on port 5001 |
 | `Database locked` | Multiple connections | Restart Node process |
 | `File upload failed` | Multer config issue | Check upload directory permissions |
 

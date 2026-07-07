@@ -6,7 +6,7 @@ const multer = require('multer');
 const { db, dbQuery, ready: dbReady } = require('./database');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Enable CORS and JSON parsing
 app.use(cors());
@@ -554,7 +554,7 @@ dbReady
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
-      console.log(`Open frontend on http://localhost:5000`);
+      console.log(`Open frontend on http://localhost:5001`);
     });
   })
   .catch((error) => {

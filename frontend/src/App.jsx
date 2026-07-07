@@ -162,7 +162,7 @@ export default function App() {
       setError(null);
     } catch (err) {
       console.error("Error loading application data:", err);
-      setError("Failed to fetch data from the clinic server. Ensure the backend server is running on port 5000.");
+      setError("Failed to fetch data from the clinic server. Ensure the backend server is running on port 5001.");
     } finally {
       setLoading(false);
     }
