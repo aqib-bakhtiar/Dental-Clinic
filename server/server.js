@@ -545,13 +545,19 @@ app.get('/api/db/:table', async (req, res) => {
 // FRONTEND STATIC HOSTING FOR PRODUCTION
 // ==========================================
 
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+});
+
 
 // Start the server once the database is initialized
 dbReady
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
-      console.log(`Open frontend on http://localhost:5001`);
+      console.log(`Frontend served from production build`);
     });
   })
   .catch((error) => {
