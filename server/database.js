@@ -174,14 +174,22 @@ const initDB = async () => {
   }
 
   const seedAdmin = async () => {
-    const row = await get('SELECT COUNT(*) as count FROM admin_settings');
-    if (!row || row.count === 0) {
-      await run(
-        'INSERT INTO admin_settings (id, admin_email, admin_password, admin_name, clinic_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        ['admin@clinic.com', 'admin123', 'Clinic Administrator', 'Zenith Dental', new Date().toISOString(), new Date().toISOString()]
-      );
-    }
-  };
+  const row = await get('SELECT COUNT(*) as count FROM admin_settings');
+  if (!row || row.count === 0) {
+    await run(
+      'INSERT INTO admin_settings (id, admin_email, admin_password, admin_name, clinic_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [
+        1,
+        'admin@clinic.com',
+        'admin123',
+        'Clinic Administrator',
+        'Zenith Dental',
+        new Date().toISOString(),
+        new Date().toISOString()
+      ]
+    );
+  }
+};
 
   const seedMockData = async () => {
     const row = await get('SELECT COUNT(*) as count FROM dentists');
