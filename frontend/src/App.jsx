@@ -604,9 +604,7 @@ export default function App() {
   const DebugPanel = () => {
     return (
       <div style={{ position: 'fixed', bottom: 12, right: 12, zIndex: 9999 }}>
-        <button className="btn btn-secondary" onClick={() => setShowStorePanel(s => !s)} style={{ padding: '8px 10px' }}>
-          {showStorePanel ? 'Hide Store' : 'Show Store'}
-        </button>
+       
         {showStorePanel && (
           <div style={{ marginTop: 8, maxHeight: '50vh', width: 520, overflow: 'auto', background: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', padding: 12, borderRadius: 8, boxShadow: '0 6px 20px rgba(0,0,0,0.12)' }}>
             <strong style={{ display: 'block', marginBottom: 8 }}>Store Data (debug)</strong>
@@ -633,9 +631,7 @@ export default function App() {
             <span className="login-subtitle">Dental Clinic Appointment & Management System</span>
           </div>
 
-          <button type="button" className="btn btn-secondary" style={{ width: '100%', fontSize: '12px', padding: '8px', marginBottom: '12px' }} onClick={() => setShowSharePanel(!showSharePanel)}>
-            {showSharePanel ? '✕ Hide' : '⚙️ Show'} Deployment Links
-          </button>
+         
 
           {showSharePanel && (
             <div style={{ margin: '12px 0 16px 0', padding: '12px', border: '1px solid rgba(20, 184, 166, 0.2)', borderRadius: '10px', background: 'rgba(20, 184, 166, 0.05)', fontSize: '12px' }}>
