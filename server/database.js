@@ -199,6 +199,7 @@ const initDB = async () => {
           name: 'Dr. Sarah Jenkins',
           specialization: 'Orthodontist',
           email: 'sarah.jenkins@zenithdental.com',
+          password: 'doctor123',
           phone: '+1 (555) 123-4567',
           availability: JSON.stringify({ days: ['Monday', 'Wednesday', 'Friday'], hours: { start: '09:00', end: '17:00' } })
         },
@@ -206,6 +207,7 @@ const initDB = async () => {
           name: 'Dr. Marcus Vance',
           specialization: 'Oral Surgeon',
           email: 'marcus.vance@zenithdental.com',
+          password: 'doctor123',
           phone: '+1 (555) 234-5678',
           availability: JSON.stringify({ days: ['Tuesday', 'Thursday'], hours: { start: '08:00', end: '16:00' } })
         },
@@ -213,6 +215,7 @@ const initDB = async () => {
           name: 'Dr. Elena Rostova',
           specialization: 'Pediatric Dentist',
           email: 'elena.rostova@zenithdental.com',
+          password: 'doctor123',
           phone: '+1 (555) 345-6789',
           availability: JSON.stringify({ days: ['Monday', 'Tuesday', 'Thursday'], hours: { start: '09:00', end: '16:30' } })
         },
@@ -220,16 +223,18 @@ const initDB = async () => {
           name: 'Dr. David Kim',
           specialization: 'General Dentist',
           email: 'david.kim@zenithdental.com',
+          password: 'doctor123',
           phone: '+1 (555) 456-7890',
           availability: JSON.stringify({ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], hours: { start: '08:30', end: '17:30' } })
         }
       ];
 
       for (const dentist of dentists) {
-        await run('INSERT INTO dentists (name, specialization, email, phone, availability) VALUES (?, ?, ?, ?, ?)', [
+        await run('INSERT INTO dentists (name, specialization, email, password, phone, availability) VALUES (?, ?, ?, ?, ?, ?)', [
           dentist.name,
           dentist.specialization,
           dentist.email,
+          dentist.password,
           dentist.phone,
           dentist.availability
         ]);
